@@ -74,9 +74,9 @@ body::after{
 /* ===== РОМБ ===== */
 .diamond{
     position:relative;
-    width:clamp(260px, 80vw, 420px);
+    width:clamp(320px, 85vw, 520px);
     aspect-ratio:1/1;
-    margin:50px auto;
+    margin:60px auto;
 }
 
 .node{
@@ -86,44 +86,46 @@ body::after{
     justify-content:center;
 }
 
-/* Верх (НЕ крутится) */
+.node a{
+    display:inline-block;
+}
+
+/* Верх */
 .top{
     top:0;
     left:50%;
     transform:translate(-50%, -50%);
 }
 
-.top img{
-    width:clamp(90px, 25vw, 180px);
-}
-
-/* Лево (крутится) */
+/* Лево */
 .left{
     top:50%;
     left:0;
     transform:translate(-50%, -50%);
 }
 
-/* Право (крутится) */
+/* Право */
 .right{
     top:50%;
     right:0;
     transform:translate(50%, -50%);
 }
 
-/* Низ (НЕ крутится) */
+/* Низ */
 .bottom{
     bottom:0;
     left:50%;
     transform:translate(-50%, 50%);
 }
 
-/* Размеры */
+/* Размер изображений (БОЛЬШЕ) */
 .node img{
-    width:clamp(80px, 22vw, 160px);
+    width:clamp(160px, 38vw, 300px);
+    transition:transform 0.3s ease, filter 0.3s ease;
+    filter: drop-shadow(0 0 6px var(--accent));
 }
 
-/* 🔄 АНИМАЦИЯ ТОЛЬКО ДЛЯ ЛЕВОГО И ПРАВОГО */
+/* Вращение только для левого и правого */
 .left img,
 .right img{
     animation:spin 6s linear infinite;
@@ -134,18 +136,32 @@ body::after{
     to{ transform:rotate(360deg); }
 }
 
+/* Hover эффект */
+.node img:hover{
+    transform:scale(1.12);
+    filter: drop-shadow(0 0 18px var(--accent));
+    cursor:pointer;
+}
+
+/* При наведении пауза вращения */
+.left img:hover,
+.right img:hover{
+    animation-play-state:paused;
+}
+
 /* Глитч */
 .glitch{
     position:fixed;
     bottom:0;
     left:0;
-    width:clamp(50px, 10vw, 120px);
-    height:clamp(50px, 10vw, 120px);
+    width:clamp(60px, 12vw, 140px);
+    height:clamp(60px, 12vw, 140px);
     background:linear-gradient(45deg, black, purple, green, black);
     background-size:400% 400%;
     animation:gl 0.4s infinite;
     opacity:0.5;
     mix-blend-mode:multiply;
+    pointer-events:none;
 }
 
 @keyframes gl{
@@ -154,7 +170,7 @@ body::after{
     100%{background-position:0% 50%;}
 }
 
-/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+/* Мобильная адаптация */
 @media (max-width:480px){
 
     .topbar{
@@ -192,19 +208,27 @@ body::after{
 <div class="diamond">
 
     <div class="node top">
-        <img src="Елдень.png" alt="">
+        <a href="elden.html">
+            <img src="Елдень.png" alt="Елдень">
+        </a>
     </div>
 
     <div class="node left">
-        <img src="Ромбик.png" alt="">
+        <a href="romb.html">
+            <img src="Ромбик.png" alt="Ромбик">
+        </a>
     </div>
 
     <div class="node right">
-        <img src="Крэстик.png" alt="">
+        <a href="crest.html">
+            <img src="Крэстик.png" alt="Крэстик">
+        </a>
     </div>
 
     <div class="node bottom">
-        <img src="Глазик.png" alt="">
+        <a href="eye.html">
+            <img src="Глазик.png" alt="Глазик">
+        </a>
     </div>
 
 </div>
