@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Security OS</title>
+
+<style>
+:root{
+    --bg:#dcdcdc;
+    --accent:#00f0ff;
+    --text:red;
+}
+
+body{
+    margin:0;
+    background:var(--bg);
+    font-family:"Courier New", monospace;
+    color:var(--text);
+    overflow-x:hidden;
+}
+
+/* CRT эффект */
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:repeating-linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.05) 0px,
+        rgba(0,0,0,0.05) 1px,
+        transparent 2px,
+        transparent 4px
+    );
+    pointer-events:none;
+}
+
+/* Верхнее меню */
+.topbar{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    padding:10px;
+    border-bottom:2px solid var(--accent);
+}
+
+.topbar button{
+    flex:1;
+    min-width:120px;
+    background:var(--bg);
+    border:2px solid var(--accent);
+    color:var(--text);
+    padding:8px;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.topbar button:hover{
+    background:var(--accent);
+    color:black;
+}
+
+/* Заголовок */
+.center-text{
+    text-align:center;
+    margin:20px auto;
+    border:2px solid var(--accent);
+    padding:12px;
+    width:90%;
+    max-width:600px;
+    letter-spacing:2px;
+}
+
+/* ===== РОМБ ===== */
+.diamond{
+    position:relative;
+    width:clamp(260px, 80vw, 420px);
+    aspect-ratio:1/1;
+    margin:50px auto;
+}
+
+.node{
+    position:absolute;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* Верх (НЕ крутится) */
+.top{
+    top:0;
+    left:50%;
+    transform:translate(-50%, -50%);
+}
+
+.top img{
+    width:clamp(90px, 25vw, 180px);
+}
+
+/* Лево (крутится) */
+.left{
+    top:50%;
+    left:0;
+    transform:translate(-50%, -50%);
+}
+
+/* Право (крутится) */
+.right{
+    top:50%;
+    right:0;
+    transform:translate(50%, -50%);
+}
+
+/* Низ (НЕ крутится) */
+.bottom{
+    bottom:0;
+    left:50%;
+    transform:translate(-50%, 50%);
+}
+
+/* Размеры */
+.node img{
+    width:clamp(80px, 22vw, 160px);
+}
+
+/* 🔄 АНИМАЦИЯ ТОЛЬКО ДЛЯ ЛЕВОГО И ПРАВОГО */
+.left img,
+.right img{
+    animation:spin 6s linear infinite;
+}
+
+@keyframes spin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
+}
+
+/* Глитч */
+.glitch{
+    position:fixed;
+    bottom:0;
+    left:0;
+    width:clamp(50px, 10vw, 120px);
+    height:clamp(50px, 10vw, 120px);
+    background:linear-gradient(45deg, black, purple, green, black);
+    background-size:400% 400%;
+    animation:gl 0.4s infinite;
+    opacity:0.5;
+    mix-blend-mode:multiply;
+}
+
+@keyframes gl{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* ===== МОБИЛЬНАЯ АДАПТАЦИЯ ===== */
+@media (max-width:480px){
+
+    .topbar{
+        flex-direction:column;
+    }
+
+    .topbar button{
+        width:100%;
+    }
+
+    .center-text{
+        font-size:14px;
+        letter-spacing:1px;
+    }
+
+    .diamond{
+        margin:40px auto;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <button onclick="go('info.html')">Информация</button>
+    <button onclick="go('antivirus.html')">Антивирус</button>
+    <button onclick="go('idols.html')">Идолы</button>
+</div>
+
+<div class="center-text">
+    СЕРВИС СВЯЗИ ПО ВОПРОСАМ БЕЗОПАСНОСТИ_
+</div>
+
+<div class="diamond">
+
+    <div class="node top">
+        <img src="Елдень.png" alt="">
+    </div>
+
+    <div class="node left">
+        <img src="Ромбик.png" alt="">
+    </div>
+
+    <div class="node right">
+        <img src="Крэстик.png" alt="">
+    </div>
+
+    <div class="node bottom">
+        <img src="Глазик.png" alt="">
+    </div>
+
+</div>
+
+<div class="glitch"></div>
+
+<script>
+function go(page){
+    window.location.href = page;
+}
+</script>
+
+</body>
+</html>
